@@ -28,14 +28,28 @@ public class AgentMemory {
 	}
 
 	/**
-	 * The most recent messages, up to n. The slice always starts with a USER
-	 * message, because the LLM rejects a tool result that has lost the tool request
-	 * before it.
+	 * The most recent messages, about n of them. The slice always starts with a
+	 * USER message, because the LLM rejects a tool result that has lost the tool
+	 * request before it. If the current turn alone is longer than n messages (for
+	 * example one request that runs many tools), the slice starts at the latest
+	 * USER message instead, so it is never empty and never cuts a turn in half.
 	 */
 	public List<Message> getRecentContext(int n) {
 		int from = Math.max(0, history.size() - Math.max(0, n));
 		while (from < history.size() && history.get(from).role() != Message.Role.USER) {
 			from++;
+		}
+		if (from >= history.size()) { // no user message inside the window: keep the whole current turn
+			from = history.size();
+			for (int i = history.size() - 1; i >= 0; i--) {
+				if (history.get(i).role() == Message.Role.USER) {
+					from = i;
+					break;
+				}
+			}
+			if (from == history.size()) {
+				from = 0; // no user message at all
+			}
 		}
 		return new ArrayList<>(history.subList(from, history.size()));
 	}

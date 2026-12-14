@@ -1936,6 +1936,13 @@ public class MealtonFacade {
 		this.agent = new MealtonAgent(llm, registry, memory);
 	}
 
+	/** Watches every tool the agent runs (null = off). Does nothing without an agent. */
+	public void setToolWrapper(com.mealton.agent.ToolWrapper wrapper) {
+		if (agent != null) {
+			agent.setToolWrapper(wrapper);
+		}
+	}
+
 	public boolean hasAgent() {
 		return agent != null;
 	}

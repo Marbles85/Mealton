@@ -38,7 +38,7 @@ public class PlanMealsTool implements Tool {
 	@Override
 	public ToolSpec schema() {
 		Map<String, String> params = new LinkedHashMap<>();
-		params.put("action", "Required. One of: draft, show, reroll, swap, apply, add_to_shopping_list.");
+		params.put("action", "Required. One of: draft, show, reroll, swap, apply, discard, add_to_shopping_list.");
 		params.put("from", "For draft: first date (2026-11-16, today, tomorrow, weekday). Defaults to today.");
 		params.put("to", "For draft: last date (up to 28 days). Defaults to 6 days after 'from'.");
 		params.put("meals", "For draft: comma separated, from Breakfast, Lunch, Dinner. Defaults to all three.");
@@ -54,7 +54,7 @@ public class PlanMealsTool implements Tool {
 				"The Plan meals generator. 'draft' makes a plan for a range of dates from the user's profile, allergies "
 						+ "and pantry and keeps it as a draft; 'show' prints it; 'reroll' replaces one meal with another recipe; "
 						+ "'swap' exchanges two meals; 'apply' puts the draft on the calendar (one Undo step, it replaces meals "
-						+ "with the same tags on those days); 'add_to_shopping_list' adds what the draft's recipes are missing. "
+						+ "with the same tags on those days); 'discard' throws the draft away and changes nothing else (use it when the user cancels); 'add_to_shopping_list' adds what the draft's recipes are missing. "
 						+ "Show the draft to the user and ask before you 'apply'.",
 				params);
 	}
@@ -125,6 +125,13 @@ public class PlanMealsTool implements Tool {
 				int n = facade.applyDraft(draft);
 				draft = null;
 				return ToolResult.ok("Added " + n + " meals to the calendar. 'undo' (calendar tool) takes them back.");
+			}
+			case "discard": {
+				if (draft == null) {
+					return ToolResult.ok("There was no draft. Nothing was changed.");
+				}
+				draft = null;
+				return ToolResult.ok("Draft discarded. The calendar, pantry, shopping list and profile were not changed.");
 			}
 			case "add_to_shopping_list": {
 				if (need()) {

@@ -19,6 +19,10 @@ import com.mealton.llm.LLMClientFactory;
  */
 public class Main {
 	public static void main(String[] args) {
+		if (args.length == 1 && args[0].equals("--eval-session")) {
+			com.mealton.eval.EvalMain.run(); // KUMA evaluation: JSON lines on stdin/stdout, no menu
+			return;
+		}
 		if (args.length > 0 && args[0].equalsIgnoreCase("gui")) {
 			System.out.println("To start the GUI run: mvn javafx:run   (starting the CLI instead)");
 		}
