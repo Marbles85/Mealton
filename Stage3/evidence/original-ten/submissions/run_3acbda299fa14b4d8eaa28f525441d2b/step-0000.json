@@ -1,0 +1,304 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "I generated a draft for the next 7 days (Dec 14 to Dec 20) using your saved recipes and pantry. Nothing is on your calendar yet.\n\n| Day | Breakfast | Lunch | Dinner |\n|---|---|---|---|\n| Mon 14 | Banana Oatmeal | Chicken Fried Rice | Lentil Soup |\n| Tue 15 | Fluffy Pancakes | Vegetable Stir-Fry | Greek Salad |\n| Wed 16 | Peanut Butter Banana Toast | Tuna Pasta Salad | Baked Salmon with Potatoes |\n| Thu 17 | Cheese Omelette | Black Bean Tacos | Spaghetti with Tomato Sauce |\n| Fri 18 | Fluffy Pancakes | Chicken Fried Rice | Vegetable Stir-Fry |\n| Sat 19 | Banana Oatmeal | Lentil Soup | Greek Salad |\n| Sun 20 | Peanut Butter Banana Toast | Spaghetti with Tomato Sauce | Baked Salmon with Potatoes |\n\nThe draft averages about 1,428 kcal a day. Some recipes repeat within the week.\n\nWould you like me to apply this plan to your calendar, reroll any meals, or add the missing ingredients to your shopping list?",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_3acbda299fa14b4d8eaa28f525441d2b",
+      "case_id": "case_b2eb354e72924a01972d3921b050fec6",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "c4b766c265c6c0712f0f6cf088de1b3d",
+          "span_id": "a88f614cd1eed871",
+          "parent_span_id": null,
+          "name": "invoke_agent mealton",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272303485878517,
+          "end_time_unix_nano": 1797272307653868750,
+          "duration_nano": 4167990233,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "c4b766c265c6c0712f0f6cf088de1b3d",
+          "span_id": "ad8f41d75f1acab1",
+          "parent_span_id": "a88f614cd1eed871",
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272303509485518,
+          "end_time_unix_nano": 1797272305310101675,
+          "duration_nano": 1800616157,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are Mealton, a friendly meal-planning assistant. Today's date is 2026-12-14. Use the tools to look at the user's real pantry and shopping list instead of guessing. Never invent items the user does not have. If a tool returns an error, read it and fix your request. Keep your answers short and clear. Known preferences of the user: diet=anything."
+                },
+                {
+                  "role": "user",
+                  "content": "Start generating a meal plan for the next 7 days using the saved recipes and my current pantry. Do not make any changes yet; just begin the generation and show me the progress."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "tool_calls": [
+                    {
+                      "function": {
+                        "name": "plan_meals",
+                        "arguments": "{\"action\":\"draft\",\"from\":\"today\",\"to\":\"2026-12-20\"}"
+                      },
+                      "id": "toolu_01FjzMKfp7mKrAc3U2kk8i19",
+                      "type": "function"
+                    }
+                  ],
+                  "content": ""
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "c4b766c265c6c0712f0f6cf088de1b3d",
+          "span_id": "d091b01dbeeb3593",
+          "parent_span_id": "a88f614cd1eed871",
+          "name": "execute_tool plan_meals",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272305360580476,
+          "end_time_unix_nano": 1797272305500230981,
+          "duration_nano": 139650505,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "plan_meals",
+            "gen_ai.tool.call.arguments": {
+              "action": "draft",
+              "from": "today",
+              "to": "2026-12-20"
+            },
+            "gen_ai.tool.call.result": {
+              "success": true,
+              "content": "Draft made (nothing is on the calendar yet).\nDraft 2026-12-14 to 2026-12-20: 21 meals, about 1428 kcal a day.\nMon 2026-12-14:\n  [0] Breakfast: Banana Oatmeal\n  [1] Lunch: Chicken Fried Rice\n  [2] Dinner: Lentil Soup\nTue 2026-12-15:\n  [0] Breakfast: Fluffy Pancakes\n  [1] Lunch: Vegetable Stir-Fry\n  [2] Dinner: Greek Salad\nWed 2026-12-16:\n  [0] Breakfast: Peanut Butter Banana Toast\n  [1] Lunch: Tuna Pasta Salad\n  [2] Dinner: Baked Salmon with Potatoes\nThu 2026-12-17:\n  [0] Breakfast: Cheese Omelette\n  [1] Lunch: Black Bean Tacos\n  [2] Dinner: Spaghetti with Tomato Sauce\nFri 2026-12-18:\n  [0] Breakfast: Fluffy Pancakes\n  [1] Lunch: Chicken Fried Rice\n  [2] Dinner: Vegetable Stir-Fry\nSat 2026-12-19:\n  [0] Breakfast: Banana Oatmeal\n  [1] Lunch: Lentil Soup\n  [2] Dinner: Greek Salad\nSun 2026-12-20:\n  [0] Breakfast: Peanut Butter Banana Toast\n  [1] Lunch: Spaghetti with Tomato Sauce\n  [2] Dinner: Baked Salmon with Potatoes"
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "c4b766c265c6c0712f0f6cf088de1b3d",
+          "span_id": "2b2447afb8cd8788",
+          "parent_span_id": "a88f614cd1eed871",
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272305501674181,
+          "end_time_unix_nano": 1797272307652173450,
+          "duration_nano": 2150499269,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are Mealton, a friendly meal-planning assistant. Today's date is 2026-12-14. Use the tools to look at the user's real pantry and shopping list instead of guessing. Never invent items the user does not have. If a tool returns an error, read it and fix your request. Keep your answers short and clear. Known preferences of the user: diet=anything."
+                },
+                {
+                  "role": "user",
+                  "content": "Start generating a meal plan for the next 7 days using the saved recipes and my current pantry. Do not make any changes yet; just begin the generation and show me the progress."
+                },
+                {
+                  "role": "assistant",
+                  "tool_calls": [
+                    {
+                      "function": {
+                        "name": "plan_meals",
+                        "arguments": "{\"action\":\"draft\",\"from\":\"today\",\"to\":\"2026-12-20\"}"
+                      },
+                      "id": "toolu_01FjzMKfp7mKrAc3U2kk8i19",
+                      "type": "function"
+                    }
+                  ],
+                  "content": ""
+                },
+                {
+                  "role": "tool",
+                  "tool_call_id": "toolu_01FjzMKfp7mKrAc3U2kk8i19",
+                  "content": "Draft made (nothing is on the calendar yet).\nDraft 2026-12-14 to 2026-12-20: 21 meals, about 1428 kcal a day.\nMon 2026-12-14:\n  [0] Breakfast: Banana Oatmeal\n  [1] Lunch: Chicken Fried Rice\n  [2] Dinner: Lentil Soup\nTue 2026-12-15:\n  [0] Breakfast: Fluffy Pancakes\n  [1] Lunch: Vegetable Stir-Fry\n  [2] Dinner: Greek Salad\nWed 2026-12-16:\n  [0] Breakfast: Peanut Butter Banana Toast\n  [1] Lunch: Tuna Pasta Salad\n  [2] Dinner: Baked Salmon with Potatoes\nThu 2026-12-17:\n  [0] Breakfast: Cheese Omelette\n  [1] Lunch: Black Bean Tacos\n  [2] Dinner: Spaghetti with Tomato Sauce\nFri 2026-12-18:\n  [0] Breakfast: Fluffy Pancakes\n  [1] Lunch: Chicken Fried Rice\n  [2] Dinner: Vegetable Stir-Fry\nSat 2026-12-19:\n  [0] Breakfast: Banana Oatmeal\n  [1] Lunch: Lentil Soup\n  [2] Dinner: Greek Salad\nSun 2026-12-20:\n  [0] Breakfast: Peanut Butter Banana Toast\n  [1] Lunch: Spaghetti with Tomato Sauce\n  [2] Dinner: Baked Salmon with Potatoes"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "I generated a draft for the next 7 days (Dec 14 to Dec 20) using your saved recipes and pantry. Nothing is on your calendar yet.\n\n| Day | Breakfast | Lunch | Dinner |\n|---|---|---|---|\n| Mon 14 | Banana Oatmeal | Chicken Fried Rice | Lentil Soup |\n| Tue 15 | Fluffy Pancakes | Vegetable Stir-Fry | Greek Salad |\n| Wed 16 | Peanut Butter Banana Toast | Tuna Pasta Salad | Baked Salmon with Potatoes |\n| Thu 17 | Cheese Omelette | Black Bean Tacos | Spaghetti with Tomato Sauce |\n| Fri 18 | Fluffy Pancakes | Chicken Fried Rice | Vegetable Stir-Fry |\n| Sat 19 | Banana Oatmeal | Lentil Soup | Greek Salad |\n| Sun 20 | Peanut Butter Banana Toast | Spaghetti with Tomato Sauce | Baked Salmon with Potatoes |\n\nThe draft averages about 1,428 kcal a day. Some recipes repeat within the week.\n\nWould you like me to apply this plan to your calendar, reroll any meals, or add the missing ingredients to your shopping list?"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 4,
+      "retained_spans": 4,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_3acbda299fa14b4d8eaa28f525441d2b",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-19fe4f4adf3a9a798b3687a7f685c99e",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "f04dcbbcb182577b32f34a2fcc01c47bcb0868d785df85a11cb61c516e12ea48",
+          "size_bytes": 7594,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "a0deb590595aa867c386764320ad8bdea6196476cbd8bc0d34d5d30959cce27b"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

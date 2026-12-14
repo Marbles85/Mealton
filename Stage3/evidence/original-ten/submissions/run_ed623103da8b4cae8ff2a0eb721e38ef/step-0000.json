@@ -1,0 +1,361 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Your pantry has 5 items:\n\n- **Milk**, 1 L (Dairy), expires 2026-12-16\n- **Eggs**, 6 (Dairy), expires 2026-12-24\n- **Spinach**, 100 g (Produce), expires tomorrow (2026-12-15)\n- **Rice**, 500 g (Pantry), expires 2027-10-10\n- **Chicken breast**, 400 g (Meat), expires 2026-12-17\n\n**Expiring soon:**\n1. Spinach, tomorrow\n2. Milk, in 2 days\n3. Chicken breast, in 3 days\n\nEggs (10 days) and rice (300 days) are fine for now. I can suggest recipes that use up the spinach, milk and chicken if you'd like.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_ed623103da8b4cae8ff2a0eb721e38ef",
+      "case_id": "case_1be7d2a2256441229f9b4c7424dd31c5",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "73e9ac7efd76226647e93dc3bafa228a",
+          "span_id": "d394031b525b6817",
+          "parent_span_id": null,
+          "name": "invoke_agent mealton",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272994680099288,
+          "end_time_unix_nano": 1797272997032655607,
+          "duration_nano": 2352556319,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "73e9ac7efd76226647e93dc3bafa228a",
+          "span_id": "dec47446ea270c9f",
+          "parent_span_id": "d394031b525b6817",
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272994691439687,
+          "end_time_unix_nano": 1797272995738049851,
+          "duration_nano": 1046610164,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are Mealton, a friendly meal-planning assistant. Today's date is 2026-12-14. Use the tools to look at the user's real pantry and shopping list instead of guessing. Never invent items the user does not have. If a tool returns an error, read it and fix your request. Keep your answers short and clear. Known preferences of the user: diet=anything."
+                },
+                {
+                  "role": "user",
+                  "content": "What is in my pantry and what expires soon?"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "tool_calls": [
+                    {
+                      "function": {
+                        "name": "pantry",
+                        "arguments": "{\"action\":\"list\"}"
+                      },
+                      "id": "toolu_01EgJLbM9BhSyaAgRZc7EV4r",
+                      "type": "function"
+                    },
+                    {
+                      "function": {
+                        "name": "pantry",
+                        "arguments": "{\"action\":\"expiring\"}"
+                      },
+                      "id": "toolu_01G3ygkVt6qVKTFUnUuRsRoy",
+                      "type": "function"
+                    }
+                  ],
+                  "content": ""
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "73e9ac7efd76226647e93dc3bafa228a",
+          "span_id": "4d2d6dbd02a9b4a0",
+          "parent_span_id": "d394031b525b6817",
+          "name": "execute_tool pantry",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272995783418950,
+          "end_time_unix_nano": 1797272995795326749,
+          "duration_nano": 11907799,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "pantry",
+            "gen_ai.tool.call.arguments": {
+              "action": "list"
+            },
+            "gen_ai.tool.call.result": {
+              "success": true,
+              "content": "Pantry (5 items):\n- #1 Milk 1 l [Dairy] expires 2026-12-16 (in 2 days)\n- #2 Eggs 6 [Dairy] expires 2026-12-24 (in 10 days)\n- #3 Spinach 100 g [Produce] expires tomorrow (2026-12-15)\n- #4 Rice 500 g [Pantry] expires 2027-10-10 (in 300 days)\n- #5 Chicken breast 400 g [Meat] expires 2026-12-17 (in 3 days)"
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "73e9ac7efd76226647e93dc3bafa228a",
+          "span_id": "d2c902276796ecd4",
+          "parent_span_id": "d394031b525b6817",
+          "name": "execute_tool pantry",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272995797215249,
+          "end_time_unix_nano": 1797272995801879049,
+          "duration_nano": 4663800,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "pantry",
+            "gen_ai.tool.call.arguments": {
+              "action": "expiring"
+            },
+            "gen_ai.tool.call.result": {
+              "success": true,
+              "content": "Expiring soon (3 items):\n- #3 Spinach 100 g [Produce] expires tomorrow (2026-12-15)\n- #1 Milk 1 l [Dairy] expires 2026-12-16 (in 2 days)\n- #5 Chicken breast 400 g [Meat] expires 2026-12-17 (in 3 days)"
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "73e9ac7efd76226647e93dc3bafa228a",
+          "span_id": "b72ddb2df5be864f",
+          "parent_span_id": "d394031b525b6817",
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272995803410349,
+          "end_time_unix_nano": 1797272997028597307,
+          "duration_nano": 1225186958,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are Mealton, a friendly meal-planning assistant. Today's date is 2026-12-14. Use the tools to look at the user's real pantry and shopping list instead of guessing. Never invent items the user does not have. If a tool returns an error, read it and fix your request. Keep your answers short and clear. Known preferences of the user: diet=anything."
+                },
+                {
+                  "role": "user",
+                  "content": "What is in my pantry and what expires soon?"
+                },
+                {
+                  "role": "assistant",
+                  "tool_calls": [
+                    {
+                      "function": {
+                        "name": "pantry",
+                        "arguments": "{\"action\":\"list\"}"
+                      },
+                      "id": "toolu_01EgJLbM9BhSyaAgRZc7EV4r",
+                      "type": "function"
+                    },
+                    {
+                      "function": {
+                        "name": "pantry",
+                        "arguments": "{\"action\":\"expiring\"}"
+                      },
+                      "id": "toolu_01G3ygkVt6qVKTFUnUuRsRoy",
+                      "type": "function"
+                    }
+                  ],
+                  "content": ""
+                },
+                {
+                  "role": "tool",
+                  "tool_call_id": "toolu_01EgJLbM9BhSyaAgRZc7EV4r",
+                  "content": "Pantry (5 items):\n- #1 Milk 1 l [Dairy] expires 2026-12-16 (in 2 days)\n- #2 Eggs 6 [Dairy] expires 2026-12-24 (in 10 days)\n- #3 Spinach 100 g [Produce] expires tomorrow (2026-12-15)\n- #4 Rice 500 g [Pantry] expires 2027-10-10 (in 300 days)\n- #5 Chicken breast 400 g [Meat] expires 2026-12-17 (in 3 days)"
+                },
+                {
+                  "role": "tool",
+                  "tool_call_id": "toolu_01G3ygkVt6qVKTFUnUuRsRoy",
+                  "content": "Expiring soon (3 items):\n- #3 Spinach 100 g [Produce] expires tomorrow (2026-12-15)\n- #1 Milk 1 l [Dairy] expires 2026-12-16 (in 2 days)\n- #5 Chicken breast 400 g [Meat] expires 2026-12-17 (in 3 days)"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "Your pantry has 5 items:\n\n- **Milk**, 1 L (Dairy), expires 2026-12-16\n- **Eggs**, 6 (Dairy), expires 2026-12-24\n- **Spinach**, 100 g (Produce), expires tomorrow (2026-12-15)\n- **Rice**, 500 g (Pantry), expires 2027-10-10\n- **Chicken breast**, 400 g (Meat), expires 2026-12-17\n\n**Expiring soon:**\n1. Spinach, tomorrow\n2. Milk, in 2 days\n3. Chicken breast, in 3 days\n\nEggs (10 days) and rice (300 days) are fine for now. I can suggest recipes that use up the spinach, milk and chicken if you'd like."
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 5,
+      "retained_spans": 5,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_ed623103da8b4cae8ff2a0eb721e38ef",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-06cf4954140d18ee19bcef31ce655335",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "467a7b374458f360ab00d46afaea72b51e5ef2522869dcbe5639bc40f539e75a",
+          "size_bytes": 6971,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "f15de7c310c87b1cf8f5743abf1c4ff320f6e74d25278accbf4fd77d698259f5"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

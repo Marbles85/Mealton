@@ -1,0 +1,183 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "## SLI/SLO and error-budget policy: \"pantry question\" journey\n\n**Journey:** A user asks Mealton about their pantry, for example \"what do I have?\" or \"what's about to expire?\". Mealton answers from the live pantry data.\n\n### 1. SLI (Service Level Indicator)\n\nThe primary SLI is the **proportion of good pantry answers**:\n\n> **Good event** = the answer is returned without error, within **3 s** (p95 end-to-end), and its content is correct and current: every item the user has is listed, quantities and units match the pantry, and items past their expiry date are reported as expired, not as available.\n\n> **Bad event** = any tool error or timeout, a response over 3 s, or a wrong or stale answer.\n\n**Measurement:**\n- **Availability and latency:** server-side request logs, counted as good when the response is a success under 3 s.\n- **Correctness:** a synthetic probe that runs every 5 minutes against a fixed test pantry with known contents, plus a sample of real answers checked against the pantry store. A user correction (\"that's not in my pantry\") also counts as a bad event.\n\n### 2. SLO (target)\n\n- **Primary:** 99.5% of pantry-question events are good, measured over a rolling 28-day window.\n- **Expiry-accuracy sub-SLO:** 99.9% of \"expiring\" answers correctly flag items past their date. This is stricter because it protects food safety.\n\nAdjust the numbers after a 2–4 week baseline. If the current success rate is well below 99.5%, start at the measured level and raise it step by step rather than setting an unreachable target.\n\n### 3. Error budget\n\n- Budget = 100% − 99.5% = **0.5% of events** in the 28-day window.\n- Example: at 10,000 pantry questions per window, the budget is 50 bad events.\n- The expiry sub-SLO has its own budget of 0.1%. Its budget is spent first in any incident review.\n\n### 4. Error-budget policy\n\n| Budget remaining | Action |\n|---|---|\n| **> 50%** | Normal delivery. Ship pantry features as planned. |\n| **25–50%** | Review open pantry bugs and prioritise them in the next sprint. New pantry changes need a rollback plan. |\n| **0–25%** | Freeze non-essential pantry changes. Reliability work comes first. Every bad event gets a postmortem. |\n| **Exhausted (0% or below)** | Feature freeze on the pantry path. Only fixes, tests and rollbacks ship until the budget is back above 25%. The freeze is lifted by the owning team with a written reliability review. |\n\n**Rules that apply at every level:**\n- Expiry-accuracy budget exhausted: treat it as a sev-2 incident, even if the overall SLO is healthy.\n- A single incident that uses more than 20% of the budget triggers a postmortem.\n- Planned maintenance is excluded only if it is announced in advance and kept within a fixed window. Otherwise it counts as bad.\n\n### 5. Review cadence\n\n- **Weekly:** review budget burn and the top causes of bad events.\n- **Monthly:** check whether the SLO is still the right level for users. Tighten it if it is always met, and loosen it only with a documented reason.\n\n**Assumptions to confirm:** traffic volume per window (for the budget size), the current baseline success rate, and who owns the policy and the freeze decision.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_842b31991706452aa25e466946105591",
+      "case_id": "case_9fd39fc46c974b45851f5118a7f6f964",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "bbfe224dfdb35065b942bf149f860de5",
+          "span_id": "eb98d59e43b1f822",
+          "parent_span_id": null,
+          "name": "invoke_agent mealton",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272588438692445,
+          "end_time_unix_nano": 1797272598045926474,
+          "duration_nano": 9607234029,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "bbfe224dfdb35065b942bf149f860de5",
+          "span_id": "7bc02c49314f8c27",
+          "parent_span_id": "eb98d59e43b1f822",
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272588455956645,
+          "end_time_unix_nano": 1797272598001325873,
+          "duration_nano": 9545369228,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are Mealton, a friendly meal-planning assistant. Today's date is 2026-12-14. Use the tools to look at the user's real pantry and shopping list instead of guessing. Never invent items the user does not have. If a tool returns an error, read it and fix your request. Keep your answers short and clear. Known preferences of the user: diet=anything."
+                },
+                {
+                  "role": "user",
+                  "content": "Bind the 'pantry question' user journey to an SLI/SLO and error-budget policy. Define the SLI, SLO target, and error-budget policy for this journey."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "## SLI/SLO and error-budget policy: \"pantry question\" journey\n\n**Journey:** A user asks Mealton about their pantry, for example \"what do I have?\" or \"what's about to expire?\". Mealton answers from the live pantry data.\n\n### 1. SLI (Service Level Indicator)\n\nThe primary SLI is the **proportion of good pantry answers**:\n\n> **Good event** = the answer is returned without error, within **3 s** (p95 end-to-end), and its content is correct and current: every item the user has is listed, quantities and units match the pantry, and items past their expiry date are reported as expired, not as available.\n\n> **Bad event** = any tool error or timeout, a response over 3 s, or a wrong or stale answer.\n\n**Measurement:**\n- **Availability and latency:** server-side request logs, counted as good when the response is a success under 3 s.\n- **Correctness:** a synthetic probe that runs every 5 minutes against a fixed test pantry with known contents, plus a sample of real answers checked against the pantry store. A user correction (\"that's not in my pantry\") also counts as a bad event.\n\n### 2. SLO (target)\n\n- **Primary:** 99.5% of pantry-question events are good, measured over a rolling 28-day window.\n- **Expiry-accuracy sub-SLO:** 99.9% of \"expiring\" answers correctly flag items past their date. This is stricter because it protects food safety.\n\nAdjust the numbers after a 2–4 week baseline. If the current success rate is well below 99.5%, start at the measured level and raise it step by step rather than setting an unreachable target.\n\n### 3. Error budget\n\n- Budget = 100% − 99.5% = **0.5% of events** in the 28-day window.\n- Example: at 10,000 pantry questions per window, the budget is 50 bad events.\n- The expiry sub-SLO has its own budget of 0.1%. Its budget is spent first in any incident review.\n\n### 4. Error-budget policy\n\n| Budget remaining | Action |\n|---|---|\n| **> 50%** | Normal delivery. Ship pantry features as planned. |\n| **25–50%** | Review open pantry bugs and prioritise them in the next sprint. New pantry changes need a rollback plan. |\n| **0–25%** | Freeze non-essential pantry changes. Reliability work comes first. Every bad event gets a postmortem. |\n| **Exhausted (0% or below)** | Feature freeze on the pantry path. Only fixes, tests and rollbacks ship until the budget is back above 25%. The freeze is lifted by the owning team with a written reliability review. |\n\n**Rules that apply at every level:**\n- Expiry-accuracy budget exhausted: treat it as a sev-2 incident, even if the overall SLO is healthy.\n- A single incident that uses more than 20% of the budget triggers a postmortem.\n- Planned maintenance is excluded only if it is announced in advance and kept within a fixed window. Otherwise it counts as bad.\n\n### 5. Review cadence\n\n- **Weekly:** review budget burn and the top causes of bad events.\n- **Monthly:** check whether the SLO is still the right level for users. Tighten it if it is always met, and loosen it only with a documented reason.\n\n**Assumptions to confirm:** traffic volume per window (for the budget size), the current baseline success rate, and who owns the policy and the freeze decision."
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 2,
+      "retained_spans": 2,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_842b31991706452aa25e466946105591",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-e01ca4a41672ad06b70353d9f75b671a",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "244f44e00fe702fa627252ba4699523ccf8dc863bfadfb491bf1235ec3f03f19",
+          "size_bytes": 5322,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "d1f2de99b017caf86cc77eefcf3abc6b5a0cc1947890955e96e63186b3e95874"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

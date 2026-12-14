@@ -1,0 +1,361 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "You have 12 saved recipes:\n\n1. Fluffy Pancakes (2 servings)\n2. Spaghetti with Tomato Sauce (2)\n3. Chicken Fried Rice (2)\n4. Vegetable Stir-Fry (2)\n5. Cheese Omelette (1)\n6. Lentil Soup (4)\n7. Tuna Pasta Salad (2)\n8. Banana Oatmeal (1)\n9. Black Bean Tacos (2)\n10. Baked Salmon with Potatoes (2)\n11. Peanut Butter Banana Toast (1)\n12. Greek Salad (2)\n\nNone are rated yet.\n\nYour weekly meal plan is empty. I can generate one from your recipes, or you can add meals to specific days.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_2bb8793f2a1946599d61729878b02477",
+      "case_id": "case_02e7f4181c4f47e481a4ff24437aac70",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "97d9a0e41b80b93729915bece60d01f6",
+          "span_id": "416bcc09e739b37c",
+          "parent_span_id": null,
+          "name": "invoke_agent mealton",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272513492633185,
+          "end_time_unix_nano": 1797272516501867694,
+          "duration_nano": 3009234509,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "97d9a0e41b80b93729915bece60d01f6",
+          "span_id": "b9e14da9ee2da4f0",
+          "parent_span_id": "416bcc09e739b37c",
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272513513157185,
+          "end_time_unix_nano": 1797272514918432042,
+          "duration_nano": 1405274857,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are Mealton, a friendly meal-planning assistant. Today's date is 2026-12-14. Use the tools to look at the user's real pantry and shopping list instead of guessing. Never invent items the user does not have. If a tool returns an error, read it and fix your request. Keep your answers short and clear. Known preferences of the user: diet=anything."
+                },
+                {
+                  "role": "user",
+                  "content": "List the saved recipes and show the current weekly meal plan."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "tool_calls": [
+                    {
+                      "function": {
+                        "name": "recipes",
+                        "arguments": "{\"action\":\"list\"}"
+                      },
+                      "id": "toolu_01ChpRv5ttstagXUr61Vve5j",
+                      "type": "function"
+                    },
+                    {
+                      "function": {
+                        "name": "meal_plan",
+                        "arguments": "{\"action\":\"show\"}"
+                      },
+                      "id": "toolu_014jRMsSE6aqbLP91PzYqzWK",
+                      "type": "function"
+                    }
+                  ],
+                  "content": ""
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "97d9a0e41b80b93729915bece60d01f6",
+          "span_id": "c0e3d3c993e93703",
+          "parent_span_id": "416bcc09e739b37c",
+          "name": "execute_tool recipes",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272515121543236,
+          "end_time_unix_nano": 1797272515127450136,
+          "duration_nano": 5906900,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "recipes",
+            "gen_ai.tool.call.arguments": {
+              "action": "list"
+            },
+            "gen_ai.tool.call.result": {
+              "success": true,
+              "content": "Saved recipes (12):\n- #1 Fluffy Pancakes (2 servings), not rated\n- #2 Spaghetti with Tomato Sauce (2 servings), not rated\n- #3 Chicken Fried Rice (2 servings), not rated\n- #4 Vegetable Stir-Fry (2 servings), not rated\n- #5 Cheese Omelette (1 servings), not rated\n- #6 Lentil Soup (4 servings), not rated\n- #7 Tuna Pasta Salad (2 servings), not rated\n- #8 Banana Oatmeal (1 servings), not rated\n- #9 Black Bean Tacos (2 servings), not rated\n- #10 Baked Salmon with Potatoes (2 servings), not rated\n- #11 Peanut Butter Banana Toast (1 servings), not rated\n- #12 Greek Salad (2 servings), not rated"
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "97d9a0e41b80b93729915bece60d01f6",
+          "span_id": "d44dd26a22044fee",
+          "parent_span_id": "416bcc09e739b37c",
+          "name": "execute_tool meal_plan",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272515132926136,
+          "end_time_unix_nano": 1797272515133340936,
+          "duration_nano": 414800,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "meal_plan",
+            "gen_ai.tool.call.arguments": {
+              "action": "show"
+            },
+            "gen_ai.tool.call.result": {
+              "success": true,
+              "content": "No meals are planned yet."
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "97d9a0e41b80b93729915bece60d01f6",
+          "span_id": "9bcf645fe2b6a89a",
+          "parent_span_id": "416bcc09e739b37c",
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272515136740635,
+          "end_time_unix_nano": 1797272516499606594,
+          "duration_nano": 1362865959,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are Mealton, a friendly meal-planning assistant. Today's date is 2026-12-14. Use the tools to look at the user's real pantry and shopping list instead of guessing. Never invent items the user does not have. If a tool returns an error, read it and fix your request. Keep your answers short and clear. Known preferences of the user: diet=anything."
+                },
+                {
+                  "role": "user",
+                  "content": "List the saved recipes and show the current weekly meal plan."
+                },
+                {
+                  "role": "assistant",
+                  "tool_calls": [
+                    {
+                      "function": {
+                        "name": "recipes",
+                        "arguments": "{\"action\":\"list\"}"
+                      },
+                      "id": "toolu_01ChpRv5ttstagXUr61Vve5j",
+                      "type": "function"
+                    },
+                    {
+                      "function": {
+                        "name": "meal_plan",
+                        "arguments": "{\"action\":\"show\"}"
+                      },
+                      "id": "toolu_014jRMsSE6aqbLP91PzYqzWK",
+                      "type": "function"
+                    }
+                  ],
+                  "content": ""
+                },
+                {
+                  "role": "tool",
+                  "tool_call_id": "toolu_01ChpRv5ttstagXUr61Vve5j",
+                  "content": "Saved recipes (12):\n- #1 Fluffy Pancakes (2 servings), not rated\n- #2 Spaghetti with Tomato Sauce (2 servings), not rated\n- #3 Chicken Fried Rice (2 servings), not rated\n- #4 Vegetable Stir-Fry (2 servings), not rated\n- #5 Cheese Omelette (1 servings), not rated\n- #6 Lentil Soup (4 servings), not rated\n- #7 Tuna Pasta Salad (2 servings), not rated\n- #8 Banana Oatmeal (1 servings), not rated\n- #9 Black Bean Tacos (2 servings), not rated\n- #10 Baked Salmon with Potatoes (2 servings), not rated\n- #11 Peanut Butter Banana Toast (1 servings), not rated\n- #12 Greek Salad (2 servings), not rated"
+                },
+                {
+                  "role": "tool",
+                  "tool_call_id": "toolu_014jRMsSE6aqbLP91PzYqzWK",
+                  "content": "No meals are planned yet."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "You have 12 saved recipes:\n\n1. Fluffy Pancakes (2 servings)\n2. Spaghetti with Tomato Sauce (2)\n3. Chicken Fried Rice (2)\n4. Vegetable Stir-Fry (2)\n5. Cheese Omelette (1)\n6. Lentil Soup (4)\n7. Tuna Pasta Salad (2)\n8. Banana Oatmeal (1)\n9. Black Bean Tacos (2)\n10. Baked Salmon with Potatoes (2)\n11. Peanut Butter Banana Toast (1)\n12. Greek Salad (2)\n\nNone are rated yet.\n\nYour weekly meal plan is empty. I can generate one from your recipes, or you can add meals to specific days."
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 5,
+      "retained_spans": 5,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_2bb8793f2a1946599d61729878b02477",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-4dba4e798b49be11f8cf48963cd5caea",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "19ced8167a189ef855ed3d6d5748b3eb227e3c76bf40266b4d187f475d9da699",
+          "size_bytes": 7237,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "fef9b26afe973e216c05fc562031ae4e5ba630b9b203bf5465facaacac245819"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

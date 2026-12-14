@@ -1,0 +1,383 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "I've added chicken broth to your shopping list (quantity 1).",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_ee0f3154a3aa4d848b0286ea16b55bab",
+      "case_id": "case_ac1947f1ec6d462783a509bb628ca6cd",
+      "input_id": "step-2",
+      "spans": [
+        {
+          "trace_id": "1288a119f1e9328e8e76d753fffed1be",
+          "span_id": "2c838a354233bb96",
+          "parent_span_id": null,
+          "name": "invoke_agent mealton",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272418978124580,
+          "end_time_unix_nano": 1797272420021085859,
+          "duration_nano": 1042961279,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "1288a119f1e9328e8e76d753fffed1be",
+          "span_id": "b8b003f634996c0b",
+          "parent_span_id": "2c838a354233bb96",
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272418978503980,
+          "end_time_unix_nano": 1797272419496322870,
+          "duration_nano": 517818890,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are Mealton, a friendly meal-planning assistant. Today's date is 2026-12-14. Use the tools to look at the user's real pantry and shopping list instead of guessing. Never invent items the user does not have. If a tool returns an error, read it and fix your request. Keep your answers short and clear. Known preferences of the user: diet=anything."
+                },
+                {
+                  "role": "user",
+                  "content": "What is currently in my pantry, and which items expire soon?"
+                },
+                {
+                  "role": "assistant",
+                  "tool_calls": [
+                    {
+                      "function": {
+                        "name": "pantry",
+                        "arguments": "{\"action\":\"list\"}"
+                      },
+                      "id": "toolu_01RXGagdsqRMgw4X4K2ZDefz",
+                      "type": "function"
+                    },
+                    {
+                      "function": {
+                        "name": "pantry",
+                        "arguments": "{\"action\":\"expiring\"}"
+                      },
+                      "id": "toolu_01GSrhCZr7BuRg5rBWo8MuWc",
+                      "type": "function"
+                    }
+                  ],
+                  "content": ""
+                },
+                {
+                  "role": "tool",
+                  "tool_call_id": "toolu_01RXGagdsqRMgw4X4K2ZDefz",
+                  "content": "Pantry (5 items):\n- #1 Milk 1 l [Dairy] expires 2026-12-16 (in 2 days)\n- #2 Eggs 6 [Dairy] expires 2026-12-24 (in 10 days)\n- #3 Spinach 100 g [Produce] expires tomorrow (2026-12-15)\n- #4 Rice 500 g [Pantry] expires 2027-10-10 (in 300 days)\n- #5 Chicken breast 400 g [Meat] expires 2026-12-17 (in 3 days)"
+                },
+                {
+                  "role": "tool",
+                  "tool_call_id": "toolu_01GSrhCZr7BuRg5rBWo8MuWc",
+                  "content": "Expiring soon (3 items):\n- #3 Spinach 100 g [Produce] expires tomorrow (2026-12-15)\n- #1 Milk 1 l [Dairy] expires 2026-12-16 (in 2 days)\n- #5 Chicken breast 400 g [Meat] expires 2026-12-17 (in 3 days)"
+                },
+                {
+                  "role": "assistant",
+                  "content": "Your pantry has 5 items:\n\n- **Milk** – 1 L (expires in 2 days, 2026-12-16)\n- **Eggs** – 6 (expires in 10 days, 2026-12-24)\n- **Spinach** – 100 g (expires tomorrow, 2026-12-15)\n- **Rice** – 500 g (expires in 300 days, 2027-10-10)\n- **Chicken breast** – 400 g (expires in 3 days, 2026-12-17)\n\n**Expiring soon:** Spinach (tomorrow), Milk (in 2 days), and Chicken breast (in 3 days). Eggs are fine for now, and the rice keeps for a long time."
+                },
+                {
+                  "role": "user",
+                  "content": "I also need to add chicken broth to my shopping list."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "tool_calls": [
+                    {
+                      "function": {
+                        "name": "shopping_list",
+                        "arguments": "{\"name\":\"Chicken broth\",\"action\":\"add\"}"
+                      },
+                      "id": "toolu_016H714NKjyLUB3ukPbRGJpS",
+                      "type": "function"
+                    }
+                  ],
+                  "content": ""
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "1288a119f1e9328e8e76d753fffed1be",
+          "span_id": "53a59ae2afe8dba8",
+          "parent_span_id": "2c838a354233bb96",
+          "name": "execute_tool shopping_list",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272419499058069,
+          "end_time_unix_nano": 1797272419516501469,
+          "duration_nano": 17443400,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "shopping_list",
+            "gen_ai.tool.call.arguments": {
+              "name": "Chicken broth",
+              "action": "add"
+            },
+            "gen_ai.tool.call.result": {
+              "success": true,
+              "content": "Added to shopping list: [ ] #2 Chicken broth 1 [Uncategorized]"
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "1288a119f1e9328e8e76d753fffed1be",
+          "span_id": "440854503c397d5b",
+          "parent_span_id": "2c838a354233bb96",
+          "name": "chat claude-haiku-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797272419576478168,
+          "end_time_unix_nano": 1797272420020340959,
+          "duration_nano": 443862791,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are Mealton, a friendly meal-planning assistant. Today's date is 2026-12-14. Use the tools to look at the user's real pantry and shopping list instead of guessing. Never invent items the user does not have. If a tool returns an error, read it and fix your request. Keep your answers short and clear. Known preferences of the user: diet=anything."
+                },
+                {
+                  "role": "user",
+                  "content": "What is currently in my pantry, and which items expire soon?"
+                },
+                {
+                  "role": "assistant",
+                  "tool_calls": [
+                    {
+                      "function": {
+                        "name": "pantry",
+                        "arguments": "{\"action\":\"list\"}"
+                      },
+                      "id": "toolu_01RXGagdsqRMgw4X4K2ZDefz",
+                      "type": "function"
+                    },
+                    {
+                      "function": {
+                        "name": "pantry",
+                        "arguments": "{\"action\":\"expiring\"}"
+                      },
+                      "id": "toolu_01GSrhCZr7BuRg5rBWo8MuWc",
+                      "type": "function"
+                    }
+                  ],
+                  "content": ""
+                },
+                {
+                  "role": "tool",
+                  "tool_call_id": "toolu_01RXGagdsqRMgw4X4K2ZDefz",
+                  "content": "Pantry (5 items):\n- #1 Milk 1 l [Dairy] expires 2026-12-16 (in 2 days)\n- #2 Eggs 6 [Dairy] expires 2026-12-24 (in 10 days)\n- #3 Spinach 100 g [Produce] expires tomorrow (2026-12-15)\n- #4 Rice 500 g [Pantry] expires 2027-10-10 (in 300 days)\n- #5 Chicken breast 400 g [Meat] expires 2026-12-17 (in 3 days)"
+                },
+                {
+                  "role": "tool",
+                  "tool_call_id": "toolu_01GSrhCZr7BuRg5rBWo8MuWc",
+                  "content": "Expiring soon (3 items):\n- #3 Spinach 100 g [Produce] expires tomorrow (2026-12-15)\n- #1 Milk 1 l [Dairy] expires 2026-12-16 (in 2 days)\n- #5 Chicken breast 400 g [Meat] expires 2026-12-17 (in 3 days)"
+                },
+                {
+                  "role": "assistant",
+                  "content": "Your pantry has 5 items:\n\n- **Milk** – 1 L (expires in 2 days, 2026-12-16)\n- **Eggs** – 6 (expires in 10 days, 2026-12-24)\n- **Spinach** – 100 g (expires tomorrow, 2026-12-15)\n- **Rice** – 500 g (expires in 300 days, 2027-10-10)\n- **Chicken breast** – 400 g (expires in 3 days, 2026-12-17)\n\n**Expiring soon:** Spinach (tomorrow), Milk (in 2 days), and Chicken breast (in 3 days). Eggs are fine for now, and the rice keeps for a long time."
+                },
+                {
+                  "role": "user",
+                  "content": "I also need to add chicken broth to my shopping list."
+                },
+                {
+                  "role": "assistant",
+                  "tool_calls": [
+                    {
+                      "function": {
+                        "name": "shopping_list",
+                        "arguments": "{\"name\":\"Chicken broth\",\"action\":\"add\"}"
+                      },
+                      "id": "toolu_016H714NKjyLUB3ukPbRGJpS",
+                      "type": "function"
+                    }
+                  ],
+                  "content": ""
+                },
+                {
+                  "role": "tool",
+                  "tool_call_id": "toolu_016H714NKjyLUB3ukPbRGJpS",
+                  "content": "Added to shopping list: [ ] #2 Chicken broth 1 [Uncategorized]"
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "I've added chicken broth to your shopping list (quantity 1)."
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "claude-haiku-5-5"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "mealton.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 4,
+      "retained_spans": 4,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_ee0f3154a3aa4d848b0286ea16b55bab",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-c8183af9a20b5dbbfdecd32c5bf1886b",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "11e6372146db03e26c4a7c8a1341b17014618760bc699b77c22e7ac29c255dab",
+          "size_bytes": 7771,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "63f31623e8b4d0157f1f55bd3bf46fe774e399cf5c355e5c13ecb64eef192e19"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}
